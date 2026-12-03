@@ -115,6 +115,19 @@ github.com/superhighfives/mark-one/releases   DMGs and deltas
     frame rate.
   - Contrast, sharpness, saturation and gradation; metering mode; AE
     lock. Find each ID as for the others (`scripts/ptp.py settings`).
+- [ ] **Say when macOS is asking about the card.** When Mark One's
+  signature changes (seen 2026-12-03, a Debug build signed with Apple
+  Development over the Developer ID release), macOS asks again whether
+  Mark One may use removable volumes. Until that's answered, ImageCapture
+  doesn't report the camera, so Mark One says "Connect it by USB and
+  switch it on" while the camera is on USB. `ptpcamerad` logged "TCC
+  Prompt | Prompting for kTCCServiceSystemPolicyRemovableVolumes" at
+  11:07:12, and the camera opened 2 ms after "Access has been granted"
+  at 11:09:37. When `Camera.onUSB()` is true but `connect` is still
+  waiting after a few seconds, say to allow Mark One to use the
+  camera's card, and point to System Settings › Privacy & Security ›
+  Files & Folders. Check whether a first install from the release build
+  asks the same.
 - [ ] **A light while recording.** Turn on the camera's front lamp (the
   AF illuminator) while a video app uses the camera, and turn it off
   when the recording stops. Found in stock 2.3 (2026-12-02), not tried:
