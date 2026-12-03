@@ -19,6 +19,19 @@ Mark One.
   process no name (`Pipeline.activeApp`). Show a line that's always true
   while live instead, such as "Ready to use" or "In use", and the app's
   name once it's known.
+- [ ] **Not on USB until Mark One reopened (1.0.10)** (2026-11-30,
+  1.0.9, this Mac, Detailed logging): ready from 16:14, the camera left
+  USB at 22:26 with the Mac awake. Until 09:00 the next morning IOKit
+  didn't list it on USB, so ImageCaptureCore wasn't the cause.
+  Switching the camera off and on didn't bring it back (as remembered),
+  but reopening Mark One at 09:00:50 did. A user app shouldn't be able
+  to change what's on USB, so this is unexplained. The log after
+  reopening had rotated out. 1.0.10 logs the moment the Mac lists the
+  camera on USB or stops listing it, and the state at launch, with
+  Detailed logging off too. Next time, before each step (switching the
+  camera off and on, then reopening Mark One), run
+  `ioreg -p IOUSB | grep -i e-m5` and note the time, then save the log
+  at once.
 - [ ] **Not recording after a night idle** (2026-11-17, 1.0.0, work
   laptop): ready from 20:20, the camera ignored REC at 08:01 though it
   still answered over USB, until it was switched off and on. Not

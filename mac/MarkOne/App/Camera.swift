@@ -166,10 +166,7 @@ final class Camera: NSObject, ICDeviceBrowserDelegate, ICCameraDeviceDelegate {
     /// sleep, ImageCaptureCore didn't report the camera again for an hour,
     /// and this tells whether it was on USB meanwhile.
     static func onUSB() -> Bool {
-        guard let matching = IOServiceMatching("IOUSBHostDevice") as NSMutableDictionary? else { return false }
-        // A top-level idVendor key matches nothing here; property values
-        // in the registry have to go under IOPropertyMatch.
-        matching[kIOPropertyMatchKey] = ["idVendor": olympusVendorID]
+        guard let matching = usbMatching() else { return false }
         var iterator: io_iterator_t = 0
         guard IOServiceGetMatchingServices(kIOMainPortDefault, matching, &iterator) == KERN_SUCCESS else { return false }
         defer { IOObjectRelease(iterator) }
@@ -177,6 +174,16 @@ final class Camera: NSObject, ICDeviceBrowserDelegate, ICCameraDeviceDelegate {
         guard service != 0 else { return false }
         IOObjectRelease(service)
         return true
+    }
+
+    /// An IOKit matching dictionary for an Olympus device on USB. Each call
+    /// makes a new one, because the IOKit calls that take it consume it.
+    static func usbMatching() -> NSMutableDictionary? {
+        guard let matching = IOServiceMatching("IOUSBHostDevice") as NSMutableDictionary? else { return nil }
+        // A top-level idVendor key matches nothing here; property values
+        // in the registry have to go under IOPropertyMatch.
+        matching[kIOPropertyMatchKey] = ["idVendor": olympusVendorID]
+        return matching
     }
 
     /// USB transfers only reach the uncached view of RAM, 0x40000000 above the cached one.
