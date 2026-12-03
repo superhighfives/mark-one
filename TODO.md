@@ -115,6 +115,25 @@ github.com/superhighfives/mark-one/releases   DMGs and deltas
     frame rate.
   - Contrast, sharpness, saturation and gradation; metering mode; AE
     lock. Find each ID as for the others (`scripts/ptp.py settings`).
+- [ ] **A light while recording.** Turn on the camera's front lamp (the
+  AF illuminator) while a video app uses the camera, and turn it off
+  when the recording stops. Found in stock 2.3 (2026-12-02), not tried:
+  - `api_led_Set_LED` (0x7e75417e, named by its log string) takes an
+    LED ID in d0 and a 16-bit value in d1. The factory AF LED life test
+    (`af_led_life_test`, near 0x7eadfc93) calls it with 18 and 0xffff
+    to start, and 18 and 0 on "Stop : AFLEDLifeTest", so 18 is probably
+    the AF lamp. `api_led_Set_AutoOff_LED` (0x7e7541a2) and
+    `api_led_Set_LED_Enable` (0x7e7541c6) are next to it.
+  - `run` (0x9486) can't call it as it is: the caller sets up its frame
+    (it ends with `ret [d2,d3],20`), and `run` uses `calls`
+    (`asm/usb.s`). Poke a stub into RAM, `call 0x7e75417e,[d2,d3],20`
+    then `rets`, and run that. No reflash is needed.
+  - First, with Mark One quit, try 18 on and off from `scripts/` and
+    check that it's the front lamp. A wrong call can hang the camera
+    until the battery comes out.
+  - Then switch it on at "Starting to record…" and off at "Stopping the
+    recording…" and on quit. Check whether autofocus or the camera's
+    auto-off turns it off, and how bright 0xffff is.
 - [ ] **A sound when focusing (nice to have).** An optional click when
   Focus or its shortcut focuses the camera, with a checkbox in Settings
   to turn it on. Best would be the E-M5's own focus beep, recorded from
