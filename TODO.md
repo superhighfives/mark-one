@@ -58,6 +58,18 @@ Mark One.
   time (lid closed, or nothing keeping it awake), with Detailed logging
   on. The log should show "The Mac is going to sleep". If REC is ignored
   again, don't switch the camera off and on before reading its state.
+
+  - Seen again, maybe not after a night idle (2026-12-04, 1.0.10 Debug,
+    this Mac): the Mac slept 21:19 to 07:54. The power board, camera
+    included, was switched off and on in the morning, so the camera
+    started from no power. It left USB at 07:53:51 and came back at
+    08:12:37, while the Mac was asleep again (asleep from 07:54:40,
+    woke at 08:14:24). Mark One was ready at 08:12:41, sent REC at
+    08:19:40, and 19 s later logged "The camera didn't start recording".
+    The camera's screen was black with its own "One Moment" warning
+    (Mark One doesn't show it). Switching it off and on fixed it. Not
+    known: whether starting from power, rather than the power switch,
+    or the setup in the Mac's dark wake, is the cause. Try both.
 - [ ] **Extension updates.** Replacing the camera extension can leave no
   camera until the Mac restarts (see "Camera extension updates" in
   `NOTES.md`). The extension has its own build number in `project.yml`
